@@ -4,25 +4,62 @@ const char* const VERTEX_SHADER = R"(#version 330 core
 layout(location = 0) in vec3 pos;
 layout(location = 1) in vec3 normal;
 layout(location = 2) in vec2 uv;
+
 uniform mat4 model;
 uniform mat4 viewProjection;
+
 out vec3 worldNormal;
+out vec3 worldPosition;
+out vec2 texCoord;
+
 void main()
 {
+    vec4 worldPos = model * vec4(pos, 1.0);
+    worldPosition = worldPos.xyz;
     worldNormal = mat3(transpose(inverse(model))) * normal;
-    gl_Position = viewProjection * model * vec4(pos, 1.0);
+    texCoord = uv;
+    gl_Position = viewProjection * worldPos;
 }
 )";
 
 const char* const FRAGMENT_SHADER = R"(#version 330 core
 in vec3 worldNormal;
+in vec3 worldPosition;
+in vec2 texCoord;
+
 uniform vec3 color;
 uniform float alpha;
+uniform bool useTexture;
+uniform sampler2D diffuseTexture;
+uniform bool useFog;
+uniform vec3 fogColor;
+uniform vec3 cameraPosition;
+uniform float fogDensity;
+
 out vec4 FragColor;
+
 void main()
 {
+    vec3 baseColor = color;
+    float outputAlpha = alpha;
+    if (useTexture)
+    {
+        vec4 texel = texture(diffuseTexture, texCoord);
+        baseColor *= texel.rgb;
+        outputAlpha *= texel.a;
+    }
+
+    vec3 N = normalize(worldNormal);
     vec3 toLight = normalize(vec3(0.4, 1.0, 0.6));
-    float diffuse = max(dot(normalize(worldNormal), toLight), 0.0);
-    FragColor = vec4(color * (0.35 + 0.65 * diffuse), alpha);
+    float diffuse = max(dot(N, toLight), 0.0);
+    vec3 litColor = baseColor * (0.35 + 0.65 * diffuse); 
+    
+    if (useFog)
+    {
+        float distanceToCamera = length(cameraPosition - worldPosition);
+        float fogFactor = exp(-max(fogDensity, 0.0) * distanceToCamera);
+        litColor = mix(fogColor, litColor, clamp(fogFactor, 0.0, 1.0));
+    }
+    FragColor = vec4(litColor, outputAlpha);
 }
 )";
