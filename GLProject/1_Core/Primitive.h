@@ -14,9 +14,10 @@ class Primitive
 public:
     Primitive(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices);
     void draw() const;
+
 private:
-    unsigned int vao;
-    int indexCount;
+    unsigned int vao = 0;
+    int indexCount = 0;
 };
 
 Primitive makeBox();
