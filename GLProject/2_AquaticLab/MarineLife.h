@@ -1,15 +1,13 @@
 #pragma once
 
-class MarineLife
+#include "../1_Core/GameObject.h"
+
+class MarineLife : public GameObject
 {
 public:
     MarineLife();
 
-    void Draw();
-    void Update(float deltaTime);
+    void update(float dt) override;
 
-private:
-    void DrawFish();
-    void DrawCoral();
-    void DrawSeaPlants();
+    void draw(const Shader& shader) const override;
 };

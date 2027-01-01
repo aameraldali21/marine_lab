@@ -1,9 +1,12 @@
 #pragma once
 
-class Glass
+#include "../1_Core/GameObject.h"
+
+class Glass : public GameObject
 {
 public:
     Glass();
 
-    void Draw();
+    void draw(const Shader& shader) const override;
+    void drawTransparent(const Shader& shader) const override;
 };

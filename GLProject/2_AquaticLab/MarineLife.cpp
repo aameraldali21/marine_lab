@@ -4,25 +4,10 @@ MarineLife::MarineLife()
 {
 }
 
-void MarineLife::Draw()
-{
-    DrawFish();
-    DrawCoral();
-    DrawSeaPlants();
-}
-
-void MarineLife::Update(float deltaTime)
+void MarineLife::update(float dt)
 {
 }
 
-void MarineLife::DrawFish()
-{
-}
-
-void MarineLife::DrawCoral()
-{
-}
-
-void MarineLife::DrawSeaPlants()
+void MarineLife::draw(const Shader& shader) const
 {
 }

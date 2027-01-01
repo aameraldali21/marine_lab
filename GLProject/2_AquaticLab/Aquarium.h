@@ -1,13 +1,18 @@
 #pragma once
 
-class Aquarium
+#include "../1_Core/GameObject.h"
+
+class Aquarium : public GameObject
 {
 public:
     Aquarium();
-    void Draw();
+
+    void update(float dt) override;
+    void draw(const Shader& shader) const override;
+    void drawTransparent(const Shader& shader) const override;
 
 private:
-    void DrawStructure();
-    void DrawAquariums();
-    void DrawResearchEquipment();
+    void drawStructure(const Shader& shader) const;
+    void drawAquariums(const Shader& shader) const;
+    void drawResearchEquipment(const Shader& shader) const;
 };

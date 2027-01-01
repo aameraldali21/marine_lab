@@ -2,10 +2,12 @@
 
 Glass::Glass()
 {
-
 }
 
-void Glass::Draw()
+void Glass::draw(const Shader& shader) const
 {
+}
 
+void Glass::drawTransparent(const Shader& shader) const
+{
 }
