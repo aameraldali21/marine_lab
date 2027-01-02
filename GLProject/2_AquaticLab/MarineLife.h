@@ -9,5 +9,10 @@ public:
 
     void update(float dt) override;
 
-    void draw(const Shader& shader) const override;
+    void draw(const Shader &shader) const override;
+
+private:
+    Primitive body;
+    Primitive tail;
+    float time;
 };

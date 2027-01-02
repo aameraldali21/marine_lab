@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../1_Core/GameObject.h"
+#include "MarineLife.h"
 
 class Aquarium : public GameObject
 {
@@ -8,11 +9,15 @@ public:
     Aquarium();
 
     void update(float dt) override;
-    void draw(const Shader& shader) const override;
-    void drawTransparent(const Shader& shader) const override;
+    void draw(const Shader &shader) const override;
+    void drawTransparent(const Shader &shader) const override;
 
 private:
-    void drawStructure(const Shader& shader) const;
-    void drawAquariums(const Shader& shader) const;
-    void drawResearchEquipment(const Shader& shader) const;
+        void drawStructure(const Shader &shader) const;
+    void drawAquariums(const Shader &shader) const;
+    void drawResearchEquipment(const Shader &shader) const;
+    void drawWindows(const Shader &shader) const;
+
+    Primitive floor;
+    MarineLife marineLife;
 };

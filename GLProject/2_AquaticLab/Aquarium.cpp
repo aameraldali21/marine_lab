@@ -1,32 +1,269 @@
 #include "Aquarium.h"
+#include <glm/gtc/matrix_transform.hpp>
+#include "MarineLife.h"
 
-Aquarium::Aquarium()
+Aquarium::Aquarium() : floor(makeBox())
 {
 }
 
 void Aquarium::update(float dt)
 {
+    marineLife.update(dt);
 }
 
-void Aquarium::draw(const Shader& shader) const
+void Aquarium::draw(const Shader &shader) const
 {
     drawStructure(shader);
     drawResearchEquipment(shader);
+    marineLife.draw(shader);
 }
 
-void Aquarium::drawTransparent(const Shader& shader) const
+void Aquarium::drawTransparent(const Shader &shader) const
 {
+    drawWindows(shader);
     drawAquariums(shader);
 }
 
-void Aquarium::drawStructure(const Shader& shader) const
+void Aquarium::drawStructure(const Shader &shader) const
 {
+    shader.use();
+
+    glm::mat4 model = glm::mat4(1.0f);
+
+    model = glm::translate(model, glm::vec3(0.0f, -2.0f, 0.0f));
+    model = glm::scale(model, glm::vec3(8.0f, 0.15f, 6.0f));
+
+    shader.setMat4("model", model);
+    shader.setVec3("color", glm::vec3(0.25f, 0.30f, 0.35f));
+    shader.setFloat("alpha", 1.0f);
+
+    floor.draw();
+
+    // Back wall
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(0.0f, 1.0f, -6.0f));
+    model = glm::scale(model, glm::vec3(8.0f, 3.0f, 0.15f));
+
+    shader.setMat4("model", model);
+    shader.setVec3("color", glm::vec3(0.20f, 0.25f, 0.30f));
+
+    floor.draw();
+
+    // Left wall
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-8.0f, 1.0f, 0.0f));
+    model = glm::scale(model, glm::vec3(0.15f, 3.0f, 6.0f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Right wall
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(8.0f, 1.0f, 0.0f));
+    model = glm::scale(model, glm::vec3(0.15f, 3.0f, 6.0f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Ceiling
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(0.0f, 4.0f, 0.0f));
+    model = glm::scale(model, glm::vec3(8.0f, 0.15f, 6.0f));
+
+    shader.setMat4("model", model);
+    shader.setVec3("color", glm::vec3(0.15f, 0.20f, 0.25f));
+    floor.draw();
+
+    // Front window frame
+    shader.setVec3("color", glm::vec3(0.25f, 0.30f, 0.35f));
+
+    // Left frame
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-6.5f, 1.0f, 5.85f));
+    model = glm::scale(model, glm::vec3(0.15f, 2.7f, 0.15f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Right frame
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(6.5f, 1.0f, 5.85f));
+    model = glm::scale(model, glm::vec3(0.15f, 2.7f, 0.15f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Top front frame
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(0.0f, 3.7f, 5.85f));
+    model = glm::scale(model, glm::vec3(6.5f, 0.15f, 0.15f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Bottom front frame
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(0.0f, -1.7f, 5.85f));
+    model = glm::scale(model, glm::vec3(6.5f, 0.15f, 0.15f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Entrance left frame
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-1.5f, 1.0f, 5.85f));
+    model = glm::scale(model, glm::vec3(0.12f, 2.7f, 0.15f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Entrance right frame
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(1.5f, 1.0f, 5.85f));
+    model = glm::scale(model, glm::vec3(0.12f, 2.7f, 0.15f));
+
+    shader.setMat4("model", model);
+    floor.draw();
 }
 
-void Aquarium::drawAquariums(const Shader& shader) const
+void Aquarium::drawWindows(const Shader &shader) const
 {
+    shader.use();
+
+    glm::mat4 model = glm::mat4(1.0f);
+
+    shader.setVec3("color", glm::vec3(0.1f, 0.65f, 0.85f));
+    shader.setFloat("alpha", 0.25f);
+
+    // Left glass window
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-4.0f, 1.0f, 5.85f));
+    model = glm::scale(model, glm::vec3(2.35f, 2.55f, 0.03f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Right glass window
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(4.0f, 1.0f, 5.85f));
+    model = glm::scale(model, glm::vec3(2.35f, 2.55f, 0.03f));
+
+    shader.setMat4("model", model);
+    floor.draw();
 }
 
-void Aquarium::drawResearchEquipment(const Shader& shader) const
+void Aquarium::drawAquariums(const Shader &shader) const
 {
+    shader.use();
+
+    glm::mat4 model = glm::mat4(1.0f);
+
+    shader.setVec3("color", glm::vec3(0.1f, 0.65f, 0.85f));
+    shader.setFloat("alpha", 0.18f);
+
+    // First aquarium
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-4.5f, 0.2f, -3.2f));
+    model = glm::scale(model, glm::vec3(1.4f, 1.1f, 1.2f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Second aquarium
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(0.0f, 0.2f, -3.2f));
+    model = glm::scale(model, glm::vec3(1.4f, 1.1f, 1.2f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Third aquarium
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(4.5f, 0.2f, -3.2f));
+    model = glm::scale(model, glm::vec3(1.4f, 1.1f, 1.2f));
+
+    shader.setMat4("model", model);
+    floor.draw();
+}
+
+void Aquarium::drawResearchEquipment(const Shader &shader) const
+{
+    shader.use();
+
+    glm::mat4 model = glm::mat4(1.0f);
+
+    shader.setVec3("color", glm::vec3(0.25f, 0.30f, 0.35f));
+    shader.setFloat("alpha", 1.0f);
+
+    // First aquarium stand
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-4.5f, -1.1f, -3.2f));
+    model = glm::scale(model, glm::vec3(1.5f, 0.15f, 1.3f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Second aquarium stand
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(0.0f, -1.1f, -3.2f));
+    model = glm::scale(model, glm::vec3(1.5f, 0.15f, 1.3f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Third aquarium stand
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(4.5f, -1.1f, -3.2f));
+    model = glm::scale(model, glm::vec3(1.5f, 0.15f, 1.3f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Research tables
+    shader.setVec3("color", glm::vec3(0.3f, 0.35f, 0.4f));
+
+    // Left table
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-5.5f, -0.8f, 1.5f));
+    model = glm::scale(model, glm::vec3(1.2f, 0.12f, 0.8f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Right table
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(5.5f, -0.8f, 1.5f));
+    model = glm::scale(model, glm::vec3(1.2f, 0.12f, 0.8f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Monitor screens
+    shader.setVec3("color", glm::vec3(0.1f, 0.35f, 0.55f));
+
+    // Left monitor
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-5.5f, -0.1f, 1.5f));
+    model = glm::scale(model, glm::vec3(0.65f, 0.5f, 0.08f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Right monitor
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(5.5f, -0.1f, 1.5f));
+    model = glm::scale(model, glm::vec3(0.65f, 0.5f, 0.08f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Monitor stands
+    shader.setVec3("color", glm::vec3(0.2f, 0.22f, 0.25f));
+
+    // Left monitor stand
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-5.5f, -0.55f, 1.5f));
+    model = glm::scale(model, glm::vec3(0.12f, 0.2f, 0.12f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Right monitor stand
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(5.5f, -0.55f, 1.5f));
+    model = glm::scale(model, glm::vec3(0.12f, 0.2f, 0.12f));
+    shader.setMat4("model", model);
+    floor.draw();
 }
