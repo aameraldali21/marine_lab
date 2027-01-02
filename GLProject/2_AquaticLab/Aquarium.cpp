@@ -18,10 +18,10 @@ void Aquarium::draw(const Shader &shader) const
     marineLife.draw(shader);
 }
 
-void Aquarium::drawTransparent(const Shader &shader) const
+void Aquarium::drawTransparent(const Shader& shader) const
 {
     drawWindows(shader);
-    drawAquariums(shader);
+    glass.drawTransparent(shader);
 }
 
 void Aquarium::drawStructure(const Shader &shader) const

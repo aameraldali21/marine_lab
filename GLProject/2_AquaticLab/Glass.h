@@ -9,4 +9,7 @@ public:
 
     void draw(const Shader& shader) const override;
     void drawTransparent(const Shader& shader) const override;
+
+private:
+    Primitive glassPanel;
 };

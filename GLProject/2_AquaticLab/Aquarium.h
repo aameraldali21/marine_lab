@@ -2,6 +2,7 @@
 
 #include "../1_Core/GameObject.h"
 #include "MarineLife.h"
+#include "Glass.h"
 
 class Aquarium : public GameObject
 {
@@ -20,4 +21,5 @@ private:
 
     Primitive floor;
     MarineLife marineLife;
+    Glass glass;
 };
