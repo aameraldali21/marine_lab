@@ -3,7 +3,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <cmath>
 
-static bool down(GLFWwindow* window, int key)
+static bool down(GLFWwindow *window, int key)
 {
     return glfwGetKey(window, key) == GLFW_PRESS;
 }
@@ -16,8 +16,10 @@ glm::vec3 Camera::forward() const
 
 glm::vec3 Camera::position() const
 {
-    if (mode == CameraMode::DriverSeat) return seatPos;
-    if (mode == CameraMode::Orbit) return orbitTarget - forward() * orbitDistance;
+    if (mode == CameraMode::DriverSeat)
+        return seatPos;
+    if (mode == CameraMode::Orbit)
+        return orbitTarget - forward() * orbitDistance;
     return pos;
 }
 
@@ -27,21 +29,21 @@ glm::mat4 Camera::view() const
     return glm::lookAt(eye, eye + forward(), glm::vec3(0, 1, 0));
 }
 
-void Camera::setSeat(const glm::vec3& seat) { seatPos = seat; }
-void Camera::setOrbitTarget(const glm::vec3& target) { orbitTarget = target; }
+void Camera::setSeat(const glm::vec3 &seat) { seatPos = seat; }
+void Camera::setOrbitTarget(const glm::vec3 &target) { orbitTarget = target; }
 
-void Camera::look(GLFWwindow* window)
+void Camera::look(GLFWwindow *window)
 {
     double x, y;
     glfwGetCursorPos(window, &x, &y);
-    if (firstMouse) 
+    if (firstMouse)
     {
-        lastX = x; 
-        lastY = y; 
+        lastX = x;
+        lastY = y;
         firstMouse = false;
     }
-    const double dx = x - lastX ;
-    const double dy = y - lastY ; 
+    const double dx = x - lastX;
+    const double dy = y - lastY;
     yaw += static_cast<float>(dx) * 0.002f;
     pitch -= static_cast<float>(dy) * 0.002f;
     pitch = glm::clamp(pitch, glm::radians(-89.0f), glm::radians(89.0f));
@@ -49,22 +51,32 @@ void Camera::look(GLFWwindow* window)
     lastY = y;
 }
 
-void Camera::update(GLFWwindow* window, float dt, const Collision& collision, float groundY)
+void Camera::update(GLFWwindow *window, float dt, const Collision &collision, float groundY)
 {
-    if (down(window, GLFW_KEY_1)) mode = CameraMode::FreeRoam;
-    if (down(window, GLFW_KEY_2)) mode = CameraMode::Orbit;
-    if (down(window, GLFW_KEY_3)) mode = CameraMode::DriverSeat;
+    const CameraMode previousMode = mode;
+
+    if (down(window, GLFW_KEY_1))
+        mode = CameraMode::FreeRoam;
+    if (down(window, GLFW_KEY_2))
+        mode = CameraMode::Orbit;
+    if (down(window, GLFW_KEY_3))
+        mode = CameraMode::DriverSeat;
+
+    if (mode != previousMode)
+        firstMouse = true;
+
     dt = glm::clamp(dt, 0.0f, 0.05f);
     look(window);
     move(window, dt, collision, groundY);
 }
 
-void Camera::move(GLFWwindow* window, float dt, const Collision& collision, float groundY)
+void Camera::move(GLFWwindow *window, float dt, const Collision &collision, float groundY)
 {
     const float ahead = float(down(window, GLFW_KEY_W)) - float(down(window, GLFW_KEY_S));
     const float side = float(down(window, GLFW_KEY_D)) - float(down(window, GLFW_KEY_A));
 
-    if (mode == CameraMode::DriverSeat) return;
+    if (mode == CameraMode::DriverSeat)
+        return;
     if (mode == CameraMode::Orbit)
     {
         orbitDistance = glm::clamp(orbitDistance - ahead * 8.0f * dt, 4.0f, 40.0f);
@@ -84,8 +96,30 @@ void Camera::move(GLFWwindow* window, float dt, const Collision& collision, floa
         {
             glm::vec3 next = pos;
             next[axis] += step[axis];
-            if (!collision.isBlocked(next, 0.3f)) pos = next;
+            if (!collision.isBlocked(next, 0.3f))
+                pos = next;
         }
     }
     pos.y = glm::max(pos.y, groundY + 1.0f);
+}
+
+void Camera::setMode(CameraMode newMode)
+{
+    mode = newMode;
+    firstMouse = true;
+}
+
+void Camera::setPosition(const glm::vec3 &position)
+{
+    pos = position;
+}
+
+void Camera::setOrbitDistance(float distance)
+{
+    orbitDistance = glm::clamp(distance, 4.0f, 40.0f);
+}
+
+void Camera::updateOrbitPosition()
+{
+    pos = orbitTarget - forward() * orbitDistance;
 }

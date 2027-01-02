@@ -15,4 +15,6 @@ private:
     Primitive body;
     Primitive tail;
     float time;
+    unsigned int rockTexture;
+    unsigned int rockTexture2;
 };

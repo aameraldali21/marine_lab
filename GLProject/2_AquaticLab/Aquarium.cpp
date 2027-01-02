@@ -1,8 +1,16 @@
 #include "Aquarium.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include "MarineLife.h"
+#include "glad/glad.h"
 
-Aquarium::Aquarium() : floor(makeBox())
+Aquarium::Aquarium()
+    : floor(makeBox()),
+      floorTexture(loadTexture("Textures/concrete1.jpg")),
+      metalTexture(loadTexture("Textures/metal.jpg")),
+      rustTexture(loadTexture("Textures/rust.jpg")),
+      sandTexture(loadTexture("Textures/sand.jpg")),
+      diamondTexture(loadTexture("Textures/diamond.jpg")),
+      concreteTexture(loadTexture("Textures/concrete2.jpg"))
 {
 }
 
@@ -34,10 +42,25 @@ void Aquarium::drawStructure(const Shader &shader) const
     model = glm::scale(model, glm::vec3(8.0f, 0.15f, 6.0f));
 
     shader.setMat4("model", model);
-    shader.setVec3("color", glm::vec3(0.25f, 0.30f, 0.35f));
+    shader.setVec3("color", glm::vec3(1.0f, 1.0f, 1.0f));
     shader.setFloat("alpha", 1.0f);
 
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, floorTexture);
+
+    shader.setInt("diffuseTexture", 0);
+    shader.setInt("useTexture", 1);
+
     floor.draw();
+
+    shader.setInt("useTexture", 0);
+    glBindTexture(GL_TEXTURE_2D, 0);
+
+    shader.setVec3("color", glm::vec3(1.0f));
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, concreteTexture);
+    shader.setInt("diffuseTexture", 0);
+    shader.setInt("useTexture", 1);
 
     // Back wall
     model = glm::mat4(1.0f);
@@ -45,9 +68,12 @@ void Aquarium::drawStructure(const Shader &shader) const
     model = glm::scale(model, glm::vec3(8.0f, 3.0f, 0.15f));
 
     shader.setMat4("model", model);
-    shader.setVec3("color", glm::vec3(0.20f, 0.25f, 0.30f));
+    shader.setVec3("color", glm::vec3(1.0f));
 
     floor.draw();
+
+    shader.setInt("useTexture", 0);
+    glBindTexture(GL_TEXTURE_2D, 0);
 
     // Left wall
     model = glm::mat4(1.0f);
@@ -74,8 +100,14 @@ void Aquarium::drawStructure(const Shader &shader) const
     shader.setVec3("color", glm::vec3(0.15f, 0.20f, 0.25f));
     floor.draw();
 
-    // Front window frame
-    shader.setVec3("color", glm::vec3(0.25f, 0.30f, 0.35f));
+    // Front window frame - Rust texture
+    shader.setVec3("color", glm::vec3(1.0f, 1.0f, 1.0f));
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, rustTexture);
+
+    shader.setInt("diffuseTexture", 0);
+    shader.setInt("useTexture", 1);
 
     // Left frame
     model = glm::mat4(1.0f);
@@ -130,6 +162,9 @@ void Aquarium::drawWindows(const Shader &shader) const
 {
     shader.use();
 
+    shader.setInt("useTexture", 0);
+    glBindTexture(GL_TEXTURE_2D, 0);
+
     glm::mat4 model = glm::mat4(1.0f);
 
     shader.setVec3("color", glm::vec3(0.1f, 0.65f, 0.85f));
@@ -150,6 +185,9 @@ void Aquarium::drawWindows(const Shader &shader) const
 
     shader.setMat4("model", model);
     floor.draw();
+
+    shader.setInt("useTexture", 0);
+    glBindTexture(GL_TEXTURE_2D, 0);
 }
 
 void Aquarium::drawAquariums(const Shader &shader) const
@@ -192,7 +230,40 @@ void Aquarium::drawResearchEquipment(const Shader &shader) const
 
     glm::mat4 model = glm::mat4(1.0f);
 
-    shader.setVec3("color", glm::vec3(0.25f, 0.30f, 0.35f));
+    // Sandy bottom inside aquariums
+    shader.setVec3("color", glm::vec3(1.0f));
+    shader.setFloat("alpha", 1.0f);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, sandTexture);
+
+    shader.setInt("diffuseTexture", 0);
+    shader.setInt("useTexture", 1);
+
+    for (int i = 0; i < 3; i++)
+    {
+        float x = (i - 1) * 4.5f;
+
+        model = glm::mat4(1.0f);
+        model = glm::translate(model, glm::vec3(x, -0.91f, -3.2f));
+        model = glm::scale(model, glm::vec3(1.3f, 0.06f, 1.1f));
+
+        shader.setMat4("model", model);
+        floor.draw();
+    }
+
+    shader.setInt("useTexture", 0);
+    glBindTexture(GL_TEXTURE_2D, 0);
+
+    // Aquarium stands - Metal texture
+    shader.setVec3("color", glm::vec3(1.0f, 1.0f, 1.0f));
+    shader.setFloat("alpha", 1.0f);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, metalTexture);
+
+    shader.setInt("diffuseTexture", 0);
+    shader.setInt("useTexture", 1);
     shader.setFloat("alpha", 1.0f);
 
     // First aquarium stand
@@ -216,6 +287,15 @@ void Aquarium::drawResearchEquipment(const Shader &shader) const
     shader.setMat4("model", model);
     floor.draw();
 
+    shader.setInt("useTexture", 0);
+    glBindTexture(GL_TEXTURE_2D, 0);
+
+    shader.setVec3("color", glm::vec3(1.0f));
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, diamondTexture);
+    shader.setInt("diffuseTexture", 0);
+    shader.setInt("useTexture", 1);
+
     // Research tables
     shader.setVec3("color", glm::vec3(0.3f, 0.35f, 0.4f));
 
@@ -232,6 +312,9 @@ void Aquarium::drawResearchEquipment(const Shader &shader) const
     model = glm::scale(model, glm::vec3(1.2f, 0.12f, 0.8f));
     shader.setMat4("model", model);
     floor.draw();
+
+    shader.setInt("useTexture", 0);
+    glBindTexture(GL_TEXTURE_2D, 0);
 
     // Monitor screens
     shader.setVec3("color", glm::vec3(0.1f, 0.35f, 0.55f));

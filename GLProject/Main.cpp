@@ -98,6 +98,9 @@ int main()
 
     float lastFrame = glfwGetTime();
 
+    bool aquariumLightsOn = true;
+    bool lKeyPressed = false;
+
     while (!glfwWindowShouldClose(window))
     {
         float currentFrame = glfwGetTime();
@@ -106,6 +109,20 @@ int main()
         camera.update(window, dt, collision, -1.85f);
 
         aquarium.update(dt);
+
+        if (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS) //todo
+        {
+            if (!lKeyPressed)
+            {
+                aquariumLightsOn = !aquariumLightsOn;
+                lKeyPressed = true;
+            }
+        }
+        else
+        {
+            lKeyPressed = false;
+        } //todo
+
         if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
             glfwSetWindowShouldClose(window, true);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // todo
@@ -130,7 +147,7 @@ int main()
         shader.setVec3("lightColors[1]", glm::vec3(0.3f, 0.85f, 1.0f)); // todo
         shader.setVec3("lightColors[2]", glm::vec3(0.3f, 0.85f, 1.0f)); // todo
 
-        shader.setFloat("lightStrength", 1.5f); // todo
+        shader.setFloat("lightStrength", aquariumLightsOn ? 0.8f : 0.0f); //todo
 
         aquarium.draw(shader);
         // Draw transparent objects

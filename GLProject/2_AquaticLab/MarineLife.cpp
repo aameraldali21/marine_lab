@@ -1,9 +1,15 @@
 #include "MarineLife.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include <cmath>
+#include "1_Core/Texture.h"
+#include "glad/glad.h"
 
 MarineLife::MarineLife()
-    : body(makeBox()), tail(makeBox()), time(0.0f)
+    : body(makeBox()),
+      tail(makeBox()),
+      time(0.0f),
+      rockTexture(loadTexture("Textures/rock1.jpg")),
+      rockTexture2(loadTexture("Textures/rock2.jpg"))
 {
 }
 
@@ -32,9 +38,13 @@ void MarineLife::draw(const Shader &shader) const
     body.draw();
 
     // Fish 1 tail
+    float tailAngle1 = sin(time * 8.0f) * 0.35f;
+
     model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(x1 - 0.5f, 0.3f, -3.2f));
+    model = glm::rotate(model, tailAngle1, glm::vec3(0.0f, 1.0f, 0.0f));
     model = glm::scale(model, glm::vec3(0.2f, 0.3f, 0.08f));
+
     shader.setMat4("model", model);
     tail.draw();
 
@@ -50,9 +60,13 @@ void MarineLife::draw(const Shader &shader) const
     body.draw();
 
     // Fish 2 tail
+    float tailAngle2 = sin(time * 8.0f + 1.0f) * 0.35f;
+
     model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(x2 - 0.36f, 0.5f, -3.2f));
+    model = glm::rotate(model, tailAngle2, glm::vec3(0.0f, 1.0f, 0.0f));
     model = glm::scale(model, glm::vec3(0.15f, 0.22f, 0.07f));
+
     shader.setMat4("model", model);
     tail.draw();
 
@@ -68,9 +82,13 @@ void MarineLife::draw(const Shader &shader) const
     body.draw();
 
     // Fish 3 tail
+    float tailAngle3 = sin(time * 8.0f + 2.0f) * 0.35f;
+
     model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(x3 - 0.55f, 0.3f, -3.2f));
+    model = glm::rotate(model, tailAngle3, glm::vec3(0.0f, 1.0f, 0.0f));
     model = glm::scale(model, glm::vec3(0.22f, 0.34f, 0.09f));
+
     shader.setMat4("model", model);
     tail.draw();
 
@@ -123,6 +141,7 @@ void MarineLife::draw(const Shader &shader) const
         shader.setMat4("model", model);
         body.draw();
     }
+
     // Air bubbles
     shader.setVec3("color", glm::vec3(0.35f, 0.85f, 1.0f));
 
@@ -140,8 +159,13 @@ void MarineLife::draw(const Shader &shader) const
         body.draw();
     }
 
-    // Underwater rocks
-    shader.setVec3("color", glm::vec3(0.28f, 0.30f, 0.32f));
+    // Underwater rocks - Rock texture
+    shader.setVec3("color", glm::vec3(1.0f, 1.0f, 1.0f));
+    shader.setInt("diffuseTexture", 0);
+    shader.setInt("useTexture", 1);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, rockTexture);
 
     for (int tank = 0; tank < 3; tank++)
     {
@@ -158,7 +182,11 @@ void MarineLife::draw(const Shader &shader) const
             model = glm::scale(model, glm::vec3(0.25f, 0.12f, 0.2f));
 
             shader.setMat4("model", model);
+            glBindTexture(GL_TEXTURE_2D, i == 0 ? rockTexture : rockTexture2);
             body.draw();
         }
     }
+
+    shader.setInt("useTexture", 0);
+    glBindTexture(GL_TEXTURE_2D, 0);
 }
