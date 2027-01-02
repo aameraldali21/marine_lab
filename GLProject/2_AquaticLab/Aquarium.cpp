@@ -320,5 +320,18 @@ void Aquarium::drawResearchEquipment(const Shader &shader) const
     shader.setMat4("model", model);
     floor.draw();
 
-    
+    // Aquarium lights
+    shader.setVec3("color", glm::vec3(0.3f, 0.85f, 1.0f));
+
+    for (int i = 0; i < 3; i++)
+    {
+        float x = (i - 1) * 4.5f;
+
+        model = glm::mat4(1.0f);
+        model = glm::translate(model, glm::vec3(x, 1.55f, -3.2f));
+        model = glm::scale(model, glm::vec3(0.9f, 0.06f, 0.12f));
+
+        shader.setMat4("model", model);
+        floor.draw();
+    }
 }

@@ -12,9 +12,10 @@ struct Box
 class Collision
 {
 public:
-    int addBox(const glm::vec3& center, const glm::vec3& halfSize);
+    int addBox(const glm::vec3 &center, const glm::vec3 &halfSize);
     void setSolid(int id, bool solid);
-    bool isBlocked(const glm::vec3& point, float radius) const;
+    bool isBlocked(const glm::vec3 &point, float radius) const;
+
 private:
     std::vector<Box> boxes;
 };

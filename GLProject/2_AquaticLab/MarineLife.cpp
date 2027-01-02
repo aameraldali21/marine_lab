@@ -20,7 +20,7 @@ void MarineLife::draw(const Shader &shader) const
 
     shader.setFloat("alpha", 1.0f);
 
-    // Fish 1
+    // Fish 1 - Medium
     float x1 = -4.5f + sin(time) * 0.7f;
 
     model = glm::mat4(1.0f);
@@ -35,17 +35,15 @@ void MarineLife::draw(const Shader &shader) const
     model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(x1 - 0.5f, 0.3f, -3.2f));
     model = glm::scale(model, glm::vec3(0.2f, 0.3f, 0.08f));
-
     shader.setMat4("model", model);
-    shader.setVec3("color", glm::vec3(1.0f, 0.5f, 0.1f));
     tail.draw();
 
-    // Fish 2
+    // Fish 2 - Small
     float x2 = sin(time * 0.8f) * 0.7f;
 
     model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(x2, 0.5f, -3.2f));
-    model = glm::scale(model, glm::vec3(0.4f, 0.18f, 0.15f));
+    model = glm::scale(model, glm::vec3(0.32f, 0.15f, 0.12f));
 
     shader.setMat4("model", model);
     shader.setVec3("color", glm::vec3(0.9f, 0.2f, 0.2f));
@@ -53,19 +51,17 @@ void MarineLife::draw(const Shader &shader) const
 
     // Fish 2 tail
     model = glm::mat4(1.0f);
-    model = glm::translate(model, glm::vec3(x2 - 0.45f, 0.5f, -3.2f));
-    model = glm::scale(model, glm::vec3(0.2f, 0.28f, 0.08f));
-
+    model = glm::translate(model, glm::vec3(x2 - 0.36f, 0.5f, -3.2f));
+    model = glm::scale(model, glm::vec3(0.15f, 0.22f, 0.07f));
     shader.setMat4("model", model);
-    shader.setVec3("color", glm::vec3(0.9f, 0.2f, 0.2f));
     tail.draw();
 
-    // Fish 3
+    // Fish 3 - Large
     float x3 = 4.5f + sin(time * 1.2f) * 0.7f;
 
     model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(x3, 0.3f, -3.2f));
-    model = glm::scale(model, glm::vec3(0.45f, 0.2f, 0.15f));
+    model = glm::scale(model, glm::vec3(0.5f, 0.23f, 0.17f));
 
     shader.setMat4("model", model);
     shader.setVec3("color", glm::vec3(0.2f, 0.9f, 0.5f));
@@ -73,56 +69,96 @@ void MarineLife::draw(const Shader &shader) const
 
     // Fish 3 tail
     model = glm::mat4(1.0f);
-    model = glm::translate(model, glm::vec3(x3 - 0.5f, 0.3f, -3.2f));
-    model = glm::scale(model, glm::vec3(0.2f, 0.3f, 0.08f));
-
+    model = glm::translate(model, glm::vec3(x3 - 0.55f, 0.3f, -3.2f));
+    model = glm::scale(model, glm::vec3(0.22f, 0.34f, 0.09f));
     shader.setMat4("model", model);
-    shader.setVec3("color", glm::vec3(0.2f, 0.9f, 0.5f));
     tail.draw();
 
-    // Sea plants
+    // Fish eyes
+    shader.setVec3("color", glm::vec3(0.02f, 0.02f, 0.02f));
 
+    // Fish 1 eye
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(x1 + 0.28f, 0.36f, -3.03f));
+    model = glm::scale(model, glm::vec3(0.035f, 0.035f, 0.025f));
+    shader.setMat4("model", model);
+    body.draw();
+
+    // Fish 2 eye
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(x2 + 0.20f, 0.55f, -3.03f));
+    model = glm::scale(model, glm::vec3(0.03f, 0.03f, 0.025f));
+    shader.setMat4("model", model);
+    body.draw();
+
+    // Fish 3 eye
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(x3 + 0.32f, 0.36f, -3.03f));
+    model = glm::scale(model, glm::vec3(0.04f, 0.04f, 0.025f));
+    shader.setMat4("model", model);
+    body.draw();
+
+    // Sea plants
     shader.setVec3("color", glm::vec3(0.1f, 0.65f, 0.2f));
 
-    // Plant 1
-    model = glm::mat4(1.0f);
-    model = glm::translate(model, glm::vec3(-5.2f, -0.35f, -3.5f));
-    model = glm::scale(model, glm::vec3(0.08f, 0.45f, 0.08f));
-    shader.setMat4("model", model);
-    body.draw();
+    float plantX[] = {-5.2f, -4.0f, -0.7f, 0.7f, 3.8f, 5.2f};
+    float plantZ[] = {-3.5f, -3.0f, -3.5f, -3.0f, -3.5f, -3.0f};
 
-    // Plant 2
-    model = glm::mat4(1.0f);
-    model = glm::translate(model, glm::vec3(-4.0f, -0.35f, -3.0f));
-    model = glm::scale(model, glm::vec3(0.08f, 0.45f, 0.08f));
-    shader.setMat4("model", model);
-    body.draw();
+    for (int i = 0; i < 6; i++)
+    {
+        float sway = sin(time * 2.0f + i) * 0.12f;
 
-    // Plant 3
-    model = glm::mat4(1.0f);
-    model = glm::translate(model, glm::vec3(-0.7f, -0.35f, -3.5f));
-    model = glm::scale(model, glm::vec3(0.08f, 0.45f, 0.08f));
-    shader.setMat4("model", model);
-    body.draw();
+        model = glm::mat4(1.0f);
+        model = glm::translate(
+            model,
+            glm::vec3(plantX[i], -0.35f, plantZ[i]));
 
-    // Plant 4
-    model = glm::mat4(1.0f);
-    model = glm::translate(model, glm::vec3(0.7f, -0.35f, -3.0f));
-    model = glm::scale(model, glm::vec3(0.08f, 0.45f, 0.08f));
-    shader.setMat4("model", model);
-    body.draw();
+        model = glm::rotate(
+            model,
+            sway,
+            glm::vec3(0.0f, 0.0f, 1.0f));
 
-    // Plant 5
-    model = glm::mat4(1.0f);
-    model = glm::translate(model, glm::vec3(3.8f, -0.35f, -3.5f));
-    model = glm::scale(model, glm::vec3(0.08f, 0.45f, 0.08f));
-    shader.setMat4("model", model);
-    body.draw();
+        model = glm::scale(model, glm::vec3(0.08f, 0.45f, 0.08f));
 
-    // Plant 6
-    model = glm::mat4(1.0f);
-    model = glm::translate(model, glm::vec3(5.2f, -0.35f, -3.0f));
-    model = glm::scale(model, glm::vec3(0.08f, 0.45f, 0.08f));
-    shader.setMat4("model", model);
-    body.draw();
+        shader.setMat4("model", model);
+        body.draw();
+    }
+    // Air bubbles
+    shader.setVec3("color", glm::vec3(0.35f, 0.85f, 1.0f));
+
+    for (int i = 0; i < 9; i++)
+    {
+        int tank = i / 3;
+        float x = (tank - 1) * 4.5f + (i % 3 - 1) * 0.5f;
+        float y = -0.4f + fmod(time * 0.5f + i * 0.35f, 1.2f);
+
+        glm::mat4 model = glm::mat4(1.0f);
+        model = glm::translate(model, glm::vec3(x, y, -3.2f));
+        model = glm::scale(model, glm::vec3(0.04f, 0.04f, 0.04f));
+
+        shader.setMat4("model", model);
+        body.draw();
+    }
+
+    // Underwater rocks
+    shader.setVec3("color", glm::vec3(0.28f, 0.30f, 0.32f));
+
+    for (int tank = 0; tank < 3; tank++)
+    {
+        float centerX = (tank - 1) * 4.5f;
+
+        for (int i = 0; i < 2; i++)
+        {
+            glm::mat4 model = glm::mat4(1.0f);
+
+            model = glm::translate(
+                model,
+                glm::vec3(centerX + (i == 0 ? -0.4f : 0.4f), -0.85f, -3.2f));
+
+            model = glm::scale(model, glm::vec3(0.25f, 0.12f, 0.2f));
+
+            shader.setMat4("model", model);
+            body.draw();
+        }
+    }
 }
