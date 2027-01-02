@@ -18,7 +18,7 @@ void Aquarium::draw(const Shader &shader) const
     marineLife.draw(shader);
 }
 
-void Aquarium::drawTransparent(const Shader& shader) const
+void Aquarium::drawTransparent(const Shader &shader) const
 {
     drawWindows(shader);
     glass.drawTransparent(shader);
@@ -266,4 +266,59 @@ void Aquarium::drawResearchEquipment(const Shader &shader) const
     model = glm::scale(model, glm::vec3(0.12f, 0.2f, 0.12f));
     shader.setMat4("model", model);
     floor.draw();
+
+    // Microscope base
+    shader.setVec3("color", glm::vec3(0.25f, 0.28f, 0.32f));
+
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-5.5f, -0.58f, 2.0f));
+    model = glm::scale(model, glm::vec3(0.45f, 0.08f, 0.3f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Microscope support
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-5.5f, -0.25f, 2.0f));
+    model = glm::scale(model, glm::vec3(0.08f, 0.35f, 0.08f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Microscope head
+    shader.setVec3("color", glm::vec3(0.1f, 0.35f, 0.55f));
+
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-5.5f, 0.05f, 2.0f));
+    model = glm::scale(model, glm::vec3(0.3f, 0.08f, 0.15f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Microscope arm
+    shader.setVec3("color", glm::vec3(0.18f, 0.20f, 0.24f));
+
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-5.5f, 0.0f, 2.0f));
+    model = glm::rotate(model, glm::radians(-35.0f), glm::vec3(0.0f, 0.0f, 1.0f));
+    model = glm::scale(model, glm::vec3(0.12f, 0.55f, 0.12f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Eyepiece
+    shader.setVec3("color", glm::vec3(0.08f, 0.09f, 0.12f));
+
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-5.5f, 0.3f, 2.0f));
+    model = glm::scale(model, glm::vec3(0.12f, 0.18f, 0.12f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    // Microscope stage
+    shader.setVec3("color", glm::vec3(0.12f, 0.14f, 0.17f));
+
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(-5.5f, -0.15f, 2.0f));
+    model = glm::scale(model, glm::vec3(0.35f, 0.06f, 0.3f));
+    shader.setMat4("model", model);
+    floor.draw();
+
+    
 }
